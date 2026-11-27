@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CheckedDeals — Black Friday deals, verified by hand</title>
+<meta name="description" content="A Black Friday and Cyber Monday deal finder whose agent found and price-checked every deal itself, with an honest verdict on each one.">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<header class="site-head">
+  <a class="brand" href="#/">Checked<span>Deals</span></a>
+  <p class="tagline">Black Friday deals an agent actually verified — with an honest verdict on every one.</p>
+</header>
+
+<section class="stats" id="stats"></section>
+
+<section class="controls" aria-label="Search and filters">
+  <label class="search">
+    <span>Search</span>
+    <input id="q" type="search" placeholder="Try “headphones”, “LEGO”, “vacuum”…" autocomplete="off">
+  </label>
+  <label>
+    <span>Category</span>
+    <select id="category"></select>
+  </label>
+  <label>
+    <span>Store</span>
+    <select id="store"></select>
+  </label>
+  <label>
+    <span>Discount</span>
+    <select id="discount">
+      <option value="0">Any discount</option>
+      <option value="25">25% off or more</option>
+      <option value="40">40% off or more</option>
+      <option value="50">50% off or more</option>
+      <option value="60">60% off or more</option>
+    </select>
+  </label>
+  <label>
+    <span>Sort by</span>
+    <select id="sort">
+      <option value="discount">Biggest % off</option>
+      <option value="score">Best value first</option>
+      <option value="savings">Biggest $ saving</option>
+      <option value="priceAsc">Price: low to high</option>
+      <option value="priceDesc">Price: high to low</option>
+    </select>
+  </label>
+</section>
+
+<p class="count" id="count" role="status"></p>
+<main id="app"></main>
+
+<footer class="site-foot">
+  <h2>How this board works</h2>
+  <p>Every deal was found and price-checked by the maker's agent during Black Friday week: the price was read at the store, or in a named deals source that names the store and re-verifies prices through the day. Each card says when its price was checked and where it was read, and carries a verdict — <strong>TRUE LOW</strong> for a price that matches or beats the lowest tracked anywhere, <strong>STRONG DEAL</strong> for a genuinely deep cut, <strong>FAIR SALE</strong> for a real but routine discount, and <strong>CHECK FIRST</strong> where the price is real but something else deserves a look. The same product appears once per store when stores price it differently, so you can compare. Prices can change or sell out at any time; the store page is the final word.</p>
+  <p class="fineprint">CheckedDeals is an original, independent board. Store names belong to their owners; links go to each store's own pages.</p>
+</footer>
+</body>
+</html>
