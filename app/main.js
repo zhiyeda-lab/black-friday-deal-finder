@@ -79,6 +79,7 @@ function renderBoard() {
 function render() {
   window.__shotReady = false;
   const match = location.hash.match(/^#\/deal\/([^/?]+)/);
+  document.body.classList.toggle("is-detail", Boolean(match));
   if (match) {
     const found = deals.find((d) => d.id === decodeURIComponent(match[1]));
     document.title = found ? `${found.title} | CheckedDeals` : "Not on the board | CheckedDeals";

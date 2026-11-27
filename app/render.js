@@ -24,6 +24,15 @@ export function checkedLabel(iso) {
   return `${date}, ${time} HKT`;
 }
 
+// The grid cards are narrow, so their check stamp drops the year and seconds to stay on one line; the
+// detail page and the board header use the full label above.
+export function checkedShort(iso) {
+  const d = new Date(iso);
+  const date = d.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "Asia/Hong_Kong" });
+  const time = d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Hong_Kong" });
+  return `${date}, ${time} HKT`;
+}
+
 export function cardHtml(deal) {
   const v = VERDICTS[deal.verdict];
   return `<article class="card" data-verdict="${deal.verdict}">
@@ -41,7 +50,7 @@ export function cardHtml(deal) {
   <div class="pill pill-${deal.verdict}" title="${escapeHtml(v.hint)}">${v.label}</div>
   <div class="card-meta">
     <span>${escapeHtml(deal.category)}</span>
-    <span>Checked ${checkedLabel(deal.checked)}</span>
+    <span>Checked ${checkedShort(deal.checked)}</span>
   </div>
   <div class="card-actions">
     <a class="buy" href="${escapeHtml(deal.url)}" target="_blank" rel="noopener">View at ${escapeHtml(deal.store)} →</a>

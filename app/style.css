@@ -191,7 +191,7 @@ main, .site-foot {
   padding-top: 8px;
 }
 
-.card-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.card-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
 
 .buy {
   background: var(--accent);
@@ -202,12 +202,17 @@ main, .site-foot {
   padding: 9px 14px;
   font-size: 14.5px;
   display: inline-block;
+  white-space: nowrap;
 }
 
 .buy.big { font-size: 17px; padding: 13px 22px; margin-top: 16px; }
 .buy:hover { filter: brightness(1.08); }
 
-.details { font-size: 13.5px; color: var(--muted); }
+.details { font-size: 13.5px; color: var(--muted); white-space: nowrap; }
+
+/* On a deal's own page the board's filter bar and stat strip step aside so the deal fills the view. */
+body.is-detail .controls,
+body.is-detail .stats { display: none; }
 
 .empty {
   background: var(--panel);
